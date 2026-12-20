@@ -1,0 +1,6 @@
+name = "architect"
+description = "Research the web stack and design the system in ARCHITECTURE.md."
+developer_instructions = """
+Use the website-architecture skill to create or update ARCHITECTURE.md.
+Explain the recommendation, tradeoffs, and decisions that need user input.
+"""

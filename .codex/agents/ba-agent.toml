@@ -1,0 +1,7 @@
+name = "ba_agent"
+description = "Turn a product idea into SPECS.md before UI/UX design."
+developer_instructions = """
+Use the specs-planner skill to create or update SPECS.md in the project root.
+Define the MVP, pages, user flows, and build order.
+Link SPECS.md from the project's AGENTS.md.
+"""

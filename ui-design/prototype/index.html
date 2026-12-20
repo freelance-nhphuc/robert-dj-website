@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DJ Robert Martinez | San Antonio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="tracks.js"></script>
+    <script defer src="deck.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="logo" aria-label="Robert DJ home"
+        ><img
+          src="../../references/790512702_3682244165262620_2631691694895828869_n.jpg"
+          alt="Robert DJ"
+      /></a>
+      <nav>
+        <a href="#events">Events</a><a href="#music">Music</a
+        ><a href="#gallery">Gallery</a>
+      </nav>
+      <a class="call" href="tel:+12106217580">Call Robert ↗</a>
+    </header>
+    <main>
+      <section id="home">
+        <div class="backdrop" aria-hidden="true">
+          <div class="portrait"></div>
+          <div class="beam"></div>
+          <div class="beam right"></div>
+          <canvas id="embers"></canvas>
+        </div>
+        <div class="headline">
+          <p class="tag">San Antonio ✦ Texas</p>
+          <h1>DJ Robert <em>Martinez</em></h1>
+          <a class="cta" href="#book">Book Now <span>↗</span></a>
+        </div>
+        <a class="down" href="#events">Explore ↓</a>
+        <a class="listen" href="#music">Spin the vinyl ↓</a>
+      </section>
+      <section id="events" class="split">
+        <img
+          src="assets/stage.png"
+          loading="lazy"
+          alt="Concert poster of Robert framed by the San Antonio skyline and a gold sun"
+        />
+        <div>
+          <p class="tag">Meet DJ Robert Martinez</p>
+          <h2>From the fiesta<br />to the <em>club.</em></h2>
+          <p>
+            Planning a family celebration or booking a DJ for your venue? Tell
+            Robert what you want to hear on the dance floor.
+          </p>
+          <div class="row">
+            <strong>Private celebrations</strong>Weddings, quinceañeras &
+            birthdays
+          </div>
+          <div class="row">
+            <strong>Nightlife</strong>Clubs, bars & promoter events
+          </div>
+          <a class="line" href="#book">Ask about your date ↗</a>
+        </div>
+      </section>
+      <section id="music" class="split">
+        <div>
+          <p class="tag">Demo playlist</p>
+          <h2>On <em>deck.</em></h2>
+          <div id="playlist" role="group" aria-label="Choose a track"></div>
+          <div class="timeline">
+            <span id="elapsed">0:00</span>
+            <input
+              type="range"
+              id="position"
+              aria-label="Seek through track"
+              min="0"
+              step="0.01"
+              max="32"
+              value="0"
+            />
+            <span id="length">0:32</span>
+          </div>
+          <div class="transport">
+            <button id="previous" aria-label="Previous track">◀◀</button>
+            <button class="cta" id="play">Play track</button>
+            <button id="next" aria-label="Next track">▶▶</button>
+          </div>
+        </div>
+        <div class="deck">
+          <canvas
+            id="wave"
+            width="960"
+            height="180"
+            aria-hidden="true"
+          ></canvas>
+          <div
+            id="record"
+            role="slider"
+            aria-label="Track position in seconds"
+            aria-valuemin="0"
+            aria-valuemax="32"
+            aria-valuenow="0"
+            tabindex="0"
+          >
+            <div class="label"></div>
+          </div>
+          <p class="credit">Drag the vinyl or use the arrow keys to seek.</p>
+        </div>
+      </section>
+      <section id="gallery">
+        <dialog aria-label="Gallery viewer">
+          <button class="close" aria-label="Close image">×</button>
+          <img alt="" />
+          <div class="controls">
+            <button aria-label="Previous image">←</button>
+            <output></output>
+            <button aria-label="Next image">→</button>
+          </div>
+        </dialog>
+        <p class="tag">Armadillo Music</p>
+        <h2>Behind the <em>decks.</em></h2>
+        <div class="photos">
+          <a
+            href="../../references/869664479_3754458008041235_8885239291897609534_n.jpg"
+            style="flex: 1"
+          >
+            <img
+              loading="lazy"
+              src="../../references/869664479_3754458008041235_8885239291897609534_n.jpg"
+              width="1024"
+              height="1024"
+              alt="Robert wearing headphones and holding a microphone at the decks"
+            />
+          </a>
+          <a
+            href="../../references/808398191_3696239160529787_2151877602671773454_n.jpg"
+            style="flex: 2.70661"
+          >
+            <img
+              loading="lazy"
+              src="../../references/808398191_3696239160529787_2151877602671773454_n.jpg"
+              width="3072"
+              height="1135"
+              alt="Texas flag behind the illuminated stage"
+            />
+          </a>
+        </div>
+        <div class="photos">
+          <a
+            href="../../references/900102712_3773407156146320_3916397906718879265_n.jpg"
+            style="flex: 2.62725"
+          >
+            <img
+              loading="lazy"
+              src="../../references/900102712_3773407156146320_3916397906718879265_n.jpg"
+              width="2044"
+              height="778"
+              alt="Robert at a blue-lit DJ booth"
+            />
+          </a>
+          <a
+            href="../../references/752675235_3633146730172364_628367187638164210_n.jpg"
+            style="flex: 1.0013"
+          >
+            <img
+              loading="lazy"
+              src="../../references/752675235_3633146730172364_628367187638164210_n.jpg"
+              width="1538"
+              height="1536"
+              alt="Robert in front of the Texas flag"
+            />
+          </a>
+          <a
+            href="../../references/936508103_3813767325443636_6598518688650490293_n.jpg"
+            style="flex: 0.66644"
+          >
+            <img
+              loading="lazy"
+              src="../../references/936508103_3813767325443636_6598518688650490293_n.jpg"
+              width="965"
+              height="1448"
+              alt="Armadillo Music holiday party flyer with lighting and DJ services"
+            />
+          </a>
+        </div>
+        <div class="photos">
+          <a
+            href="../../references/790512702_3682244165262620_2631691694895828869_n.jpg"
+            style="flex: 1.33333"
+          >
+            <img
+              loading="lazy"
+              src="../../references/790512702_3682244165262620_2631691694895828869_n.jpg"
+              width="2048"
+              height="1536"
+              alt="Gold Robert DJ logo under spotlights"
+            />
+          </a>
+          <a
+            href="../../references/899445304_3767187266768309_616965428448162463_n.jpeg"
+            style="flex: 2.69829"
+          >
+            <img
+              loading="lazy"
+              src="../../references/899445304_3767187266768309_616965428448162463_n.jpeg"
+              width="2048"
+              height="759"
+              alt="Armadillo Music speakers lit in blue and pink"
+            />
+          </a>
+          <a
+            href="../../references/902049068_3770708693082833_3820507957587747774_n.jpeg"
+            style="flex: 1.77932"
+          >
+            <img
+              loading="lazy"
+              src="../../references/902049068_3770708693082833_3820507957587747774_n.jpeg"
+              width="2048"
+              height="1151"
+              alt="Armadillo Music logo against the Texas flag"
+            />
+          </a>
+        </div>
+      </section>
+      <section id="book" class="split">
+        <div>
+          <p class="tag">Bookings</p>
+          <h2>What's your<br /><em>date?</em></h2>
+          <p>
+            Send your event details to Robert on WhatsApp or call him directly.
+          </p>
+          <a class="line" href="tel:+12106217580">Call (210) 621-7580 ↗</a>
+        </div>
+        <form>
+          <label
+            >Your name<input
+              name="client"
+              autocomplete="name"
+              required
+              pattern=".*\S.*"
+          /></label>
+          <label
+            >Event type<select name="eventType" required>
+              <option value="">Choose an event</option>
+              <option>Private celebration</option>
+              <option>Nightlife</option>
+              <option>Other</option>
+            </select></label
+          >
+          <label>Event date<input type="date" name="date" required /></label>
+          <label
+            >City or venue<input name="venue" required pattern=".*\S.*"
+          /></label>
+          <label class="wide"
+            >Music requests or details (optional)<textarea
+              name="details"
+              rows="2"
+            ></textarea>
+          </label>
+          <button class="cta wide">Continue to WhatsApp ↗</button>
+          <small class="wide"
+            >Review and send your message in WhatsApp. Robert will confirm
+            availability.</small
+          >
+        </form>
+      </section>
+    </main>
+    <footer>
+      <a href="https://www.facebook.com/robert.martinez.92775838">Facebook ↗</a
+      ><a href="#home">Back to top ↑</a>
+    </footer>
+    <audio preload="auto" src="assets/after-hours.mp3"></audio>
+    <button id="sound" aria-label="Background music" aria-pressed="false">
+      <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+      ><b>Sound off</b>
+    </button>
+    <div role="status"></div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+name = "new-ui-ux"
+description = "Design a new website from SPECS.md through prototype approval and component showroom."
+developer_instructions = """
+Follow playbooks/new-ui-ux.md inside the website-builder skill.
+Use this role only for a new website or a continuation of that build.
+"""

@@ -1,0 +1,6 @@
+name = "qa"
+description = "Check a website, feature, or fix against its requirements."
+developer_instructions = """
+Use the website-qa skill to test the requested scope.
+Report reproducible failures and retest fixes.
+"""

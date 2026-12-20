@@ -1,0 +1,6 @@
+name = "new-react"
+description = "Build a new React app from an approved HTML prototype."
+developer_instructions = """
+Follow playbooks/new-react.md inside the website-builder skill.
+Use this role only for a new website or a continuation of that build.
+"""

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DJ Robert Martinez | UI showroom</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      color-scheme: dark;
+      margin: 0;
+      background: #060505;
+      color: #fff7ea;
+      font: 15px/1.5 Arial, sans-serif;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      height: 100dvh;
+    }
+    aside { background: #161110; padding: 24px 18px; overflow: auto }
+    h1 { font: bold 27px/1 Georgia, serif; margin: 0 0 24px }
+    h2, small {
+      display: block;
+      font: bold 11px/1.4 Arial, sans-serif;
+      letter-spacing: .15em;
+      color: #ffcf72;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    h2 { margin-top: 24px }
+    a { color: #ffcf72; text-underline-offset: 4px }
+    button {
+      cursor: pointer;
+      background: transparent;
+      color: inherit;
+      border: 0;
+      padding: 10px;
+      text-align: left;
+      font: inherit;
+      border-radius: 4px;
+    }
+    button:hover { background: #70121a }
+    button[aria-pressed=true] { color: #100905; background: #ffcf72 }
+    :focus-visible { outline: 3px solid #fff2c9; outline-offset: 2px }
+    nav { display: grid; gap: 4px }
+    #hint { font-size: 14px; color: #d2c6be; min-height: 5em }
+    ul { padding: 0; list-style: none; font-size: 13px }
+    li { display: flex; align-items: center; margin: 6px 0; gap: 10px }
+    li::before { content: ""; width: 22px; height: 22px; background: var(--tone); border-radius: 50% }
+    code { margin-left: auto; color: #d2c6be }
+    main {
+      min-width: 0;
+      min-height: 0;
+      background: repeating-linear-gradient(115deg,#100d0c 0 11px,#211914 11px 12px);
+      display: grid;
+      place-items: center;
+    }
+    iframe { width: 100%; height: 100%; border: 0; background: #060505 }
+    iframe.mobile { max-width: 390px; max-height: 844px }
+    @media (max-width: 760px) {
+      body { grid-template-columns: 1fr; grid-template-rows: auto 1fr }
+      aside { padding: 10px; max-height: 34dvh }
+      h1, small, h2, ul, #hint { display: none }
+      nav { display: flex; overflow-x: auto; margin-bottom: 4px }
+      button { white-space: nowrap; padding: 8px; font-size: 13px }
+      a { margin-left: 10px; font-size: 13px }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <small>UI showroom</small>
+    <h1>DJ Robert Martinez</h1>
+    <nav aria-label="Component previews">
+      <button data-section="home" aria-pressed="true" data-hint="Scroll to see the portrait parallax. Watch the spotlights and sparks, then follow Book Now to the form.">Hero</button>
+      <button data-section="events" aria-pressed="false" data-hint="Hover over the poster and follow the booking link below the two event categories.">Events</button>
+      <button data-section="music" aria-pressed="false" data-hint="Hover or focus a song, select it and drag the disc. Try the arrow keys, scrubber, transport and floating sound control.">Player</button>
+      <button data-section="gallery" aria-pressed="false" data-hint="Open a photo, use the arrow keys to browse, and press Escape to return to the grid.">Gallery</button>
+      <button data-section="book" aria-pressed="false" data-hint="Submit empty fields to see validation. A complete form opens a WhatsApp draft for review.">Booking</button>
+    </nav>
+    <p id="hint" aria-live="polite"></p>
+    <h2>Preview width</h2>
+    <button id="full" aria-pressed="true">Full width</button>
+    <button id="mobile" aria-pressed="false">390 px</button>
+    <h2>Palette</h2>
+    <ul>
+      <li style="--tone:#060505">Black <code>#060505</code></li>
+      <li style="--tone:#ba101e">Velvet <code>#BA101E</code></li>
+      <li style="--tone:#ffcf72">Gold <code>#FFCF72</code></li>
+      <li style="--tone:#fff2c9">Focus <code>#FFF2C9</code></li>
+      <li style="--tone:#fff7ea">Ivory <code>#FFF7EA</code></li>
+    </ul>
+    <a href="prototype/index.html" target="_blank" rel="noopener">Open prototype ↗</a>
+  </aside>
+  <main>
+    <iframe title="Approved interactive prototype" src="prototype/index.html" allow="autoplay"></iframe>
+  </main>
+  <script>
+    const preview = document.querySelector("iframe");
+    const hint = document.querySelector("#hint");
+    const sections = document.querySelectorAll("[data-section]");
+    hint.textContent = sections[0].dataset.hint;
+    for (const button of sections) {
+      button.addEventListener("click", () => {
+        for (const item of sections) {
+          item.setAttribute("aria-pressed", String(item === button));
+        }
+        hint.textContent = button.dataset.hint;
+        preview.src = "prototype/index.html#" + button.dataset.section;
+      });
+    }
+    const full = document.querySelector("#full");
+    const mobile = document.querySelector("#mobile");
+    function setMobile(enabled) {
+      preview.classList.toggle("mobile", enabled);
+      full.setAttribute("aria-pressed", String(!enabled));
+      mobile.setAttribute("aria-pressed", String(enabled));
+    }
+    full.onclick = () => setMobile(false);
+    mobile.onclick = () => setMobile(true);
+  </script>
+</body>
+</html>
