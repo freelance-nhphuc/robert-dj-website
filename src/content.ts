@@ -10,53 +10,78 @@ export { logo };
 const number = "12106217580";
 export const phone = "tel:+" + number;
 export const whatsapp = "https://wa.me/" + number;
+export const armadilloPage = "https://www.facebook.com/ArmadilloMusicS.ATx";
 export const photos = [
   {
     src: booth,
     width: 1024,
     height: 1024,
-    alt: "Robert wearing headphones and holding a microphone at the decks",
+    alt: {
+      en: "Robert wearing headphones and holding a microphone at the decks",
+      es: "Robert con audífonos y micrófono en la cabina",
+    },
   },
   {
     src: stage,
     width: 3072,
     height: 1135,
-    alt: "Texas flag behind the illuminated stage",
+    alt: {
+      en: "Texas flag behind the illuminated stage",
+      es: "Bandera de Texas detrás del escenario iluminado",
+    },
   },
   {
     src: lights,
     width: 2044,
     height: 778,
-    alt: "Robert at a blue-lit DJ booth",
+    alt: {
+      en: "Robert at a blue-lit DJ booth",
+      es: "Robert en una cabina de DJ iluminada en azul",
+    },
   },
   {
     src: portrait,
     width: 1538,
     height: 1536,
-    alt: "Robert in front of the Texas flag",
+    alt: {
+      en: "Robert in front of the Texas flag",
+      es: "Robert frente a la bandera de Texas",
+    },
   },
   {
     src: flyer,
     width: 965,
     height: 1448,
-    alt: "Armadillo Music holiday party flyer with lighting and DJ services",
+    alt: {
+      en: "Armadillo Music holiday party flyer with lighting and DJ services",
+      es: "Volante de fiestas de fin de año de Armadillo Music con iluminación y servicios de DJ",
+    },
   },
   {
     src: logo,
     width: 2048,
     height: 1536,
-    alt: "Gold Robert DJ logo under spotlights",
+    alt: {
+      en: "Gold Robert DJ logo under spotlights",
+      es: "Logotipo dorado de Robert DJ bajo los reflectores",
+    },
   },
   {
     src: speakers,
     width: 2048,
     height: 759,
-    alt: "Armadillo Music speakers lit in blue and pink",
+    alt: {
+      en: "Armadillo Music speakers lit in blue and pink",
+      es: "Bocinas de Armadillo Music iluminadas en azul y rosa",
+    },
   },
   {
     src: armadillo,
     width: 2048,
     height: 1151,
-    alt: "Armadillo Music logo against the Texas flag",
+    alt: {
+      en: "Armadillo Music logo against the Texas flag",
+      es: "Logotipo de Armadillo Music sobre la bandera de Texas",
+    },
   },
 ];

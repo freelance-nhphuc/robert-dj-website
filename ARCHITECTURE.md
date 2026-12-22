@@ -138,7 +138,7 @@ Revisit framework pre-rendering if the site later requires distinct indexable pa
 
 ## Decisions pending
 
-- Confirm approved brand and photography, region, services, publication language, form requirements and final soundtrack.
+- Confirm approved brand and photography, region, services, form requirements and final soundtrack.
 - Confirm domain ownership and desired hosting provider before deployment.
 - Verify exact package versions, peer dependencies, font licenses, and installed build compatibility during implementation.
 

@@ -2,13 +2,20 @@ import { useEffect, useRef } from "react";
 
 import { createScratch } from "./scratch";
 import { createWave } from "./wave";
+import { translations, type Language } from "./i18n";
 
 type TurntableProps = {
   playing: boolean;
   elapsed: number;
+  language: Language;
 };
 
-export default function Turntable({ playing, elapsed }: TurntableProps) {
+export default function Turntable({
+  playing,
+  elapsed,
+  language,
+}: TurntableProps) {
+  const copy = translations[language].music;
   const clock = useRef({ elapsed, updated: 0 });
   useEffect(() => {
     clock.current = { elapsed, updated: performance.now() };
@@ -101,7 +108,7 @@ export default function Turntable({ playing, elapsed }: TurntableProps) {
         ref={record}
         id="record"
         type="button"
-        aria-label="Scratch the vinyl"
+        aria-label={copy.scratch}
         aria-describedby="scratch-tip"
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0) return;
@@ -162,7 +169,7 @@ export default function Turntable({ playing, elapsed }: TurntableProps) {
         <span className="label" />
       </button>
       <p id="scratch-tip" className="credit">
-        Drag the vinyl or use the arrow keys to scratch.
+        {copy.scratchTip}
       </p>
     </div>
   );

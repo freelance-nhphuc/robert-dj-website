@@ -1,5 +1,6 @@
 import type { FormEvent } from "react";
 import { phone, whatsapp } from "./content";
+import { translations, type Language } from "./i18n";
 
 function localDate() {
   const today = new Date();
@@ -7,14 +8,16 @@ function localDate() {
   return today.toISOString().slice(0, 10);
 }
 
-function openDraft(event: FormEvent<HTMLFormElement>) {
+function openDraft(event: FormEvent<HTMLFormElement>, language: Language) {
   event.preventDefault();
+  const copy = translations[language].booking;
   const fields = new FormData(event.currentTarget);
   const value = (name: string) => String(fields.get(name) ?? "").trim();
+  const eventType = value("eventType") as keyof typeof copy.eventTypes;
   const message = [
-    "Hi Robert! This is " + value("client") + ".",
-    "Are you available for my event?",
-    value("eventType"),
+    copy.greeting + " " + value("client") + ".",
+    copy.message,
+    copy.eventTypes[eventType],
     value("date"),
     value("venue"),
     value("details"),
@@ -28,57 +31,55 @@ function openDraft(event: FormEvent<HTMLFormElement>) {
   );
 }
 
-export default function Booking() {
+export default function Booking({ language }: { language: Language }) {
+  const copy = translations[language].booking;
   return (
     <section id="book" className="split">
       <div>
-        <p className="tag">Bookings</p>
+        <p className="tag">{copy.tag}</p>
         <h2>
-          What's your
+          {copy.heading}
           <br />
-          <em>date?</em>
+          <em>{copy.emphasis}</em>
         </h2>
-        <p>
-          Send your event details to Robert on WhatsApp or call him directly.
-        </p>
+        <p>{copy.intro}</p>
         <a className="line" href={phone}>
-          Call (210) 621-7580 ↗
+          {copy.call} (210) 621-7580 ↗
         </a>
       </div>
       <form
-        onSubmit={openDraft}
+        onSubmit={(event) => openDraft(event, language)}
         className="grid grid-cols-1 min-[761px]:grid-cols-2 gap-[18px]"
       >
         <label>
-          Your name
+          {copy.name}
           <input name="client" autoComplete="name" required pattern=".*\S.*" />
         </label>
         <label>
-          Event type
+          {copy.eventType}
           <select name="eventType" required>
-            <option value="">Choose an event</option>
-            <option>Private celebration</option>
-            <option>Nightlife</option>
-            <option>Other</option>
+            <option value="">{copy.chooseEvent}</option>
+            {Object.entries(copy.eventTypes).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
         </label>
         <label>
-          Event date
+          {copy.date}
           <input type="date" name="date" min={localDate()} required />
         </label>
         <label>
-          City or venue
+          {copy.venue}
           <input name="venue" required pattern=".*\S.*" />
         </label>
         <label className="col-span-full">
-          Music requests or details (optional)
+          {copy.details}
           <textarea name="details" rows={2} />
         </label>
-        <button className="cta col-span-full">Continue to WhatsApp ↗</button>
-        <small className="col-span-full">
-          Review and send your message in WhatsApp. Robert will confirm
-          availability.
-        </small>
+        <button className="cta col-span-full">{copy.submit} ↗</button>
+        <small className="col-span-full">{copy.confirmation}</small>
       </form>
     </section>
   );

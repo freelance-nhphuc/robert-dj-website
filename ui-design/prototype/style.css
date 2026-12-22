@@ -56,6 +56,9 @@ header {
   text-transform: uppercase;
   font-weight: bold;
 }
+header nav .social-link {
+  white-space: nowrap;
+}
 .logo {
   width: 145px;
   height: 66px;
@@ -615,6 +618,12 @@ i:nth-child(3) {
   .logo {
     width: 90px;
     height: 44px;
+    flex-shrink: 0;
+  }
+  header nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
   }
   .listen {
     display: none;

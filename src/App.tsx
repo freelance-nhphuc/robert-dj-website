@@ -1,13 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { inView } from "motion";
 import Player from "./Player";
 import Gallery from "./Gallery";
 import Booking from "./Booking";
 import Backdrop from "./Backdrop";
-import { logo, phone } from "./content";
+import { armadilloPage, logo, phone } from "./content";
+import {
+  readLanguage,
+  saveLanguage,
+  translations,
+  type Language,
+} from "./i18n";
 import poster from "../ui-design/prototype/assets/stage.png";
 
-function Hero() {
+function Hero({ language }: { language: Language }) {
+  const copy = translations[language].hero;
   return (
     <section
       id="home"
@@ -20,20 +27,21 @@ function Hero() {
           DJ Robert <em>Martinez</em>
         </h1>
         <a className="cta" href="#book">
-          Book Now <span>↗</span>
+          {copy.book} <span>↗</span>
         </a>
       </div>
       <a className="down" href="#events">
-        Explore ↓
+        {copy.explore} ↓
       </a>
       <a className="listen" href="#music">
-        Spin the vinyl ↓
+        {copy.listen} ↓
       </a>
     </section>
   );
 }
 
-function Events() {
+function Events({ language }: { language: Language }) {
+  const copy = translations[language].events;
   return (
     <section id="events" className="split">
       <img
@@ -42,38 +50,63 @@ function Events() {
         width="1672"
         height="941"
         className="h-auto"
-        alt="Concert poster of Robert framed by the San Antonio skyline and a gold sun"
+        alt={copy.posterAlt}
       />
       <div>
-        <p className="tag">Meet DJ Robert Martinez</p>
+        <p className="tag">{copy.tag}</p>
         <h2>
-          From the fiesta
+          {copy.heading}
           <br />
-          to the <em>club.</em>
+          {copy.continuation} <em>{copy.emphasis}</em>
         </h2>
-        <p>
-          Planning a family celebration or booking a DJ for your venue? Tell
-          Robert what you want to hear on the dance floor.
-        </p>
+        <p>{copy.intro}</p>
         <div className="row">
-          <strong>Private celebrations</strong>Weddings, quinceañeras &amp;
-          birthdays
+          <strong>{copy.private}</strong>
+          {copy.privateDetails}
         </div>
         <div className="row">
-          <strong>Nightlife</strong>Clubs, bars &amp; promoter events
+          <strong>{copy.nightlife}</strong>
+          {copy.nightlifeDetails}
         </div>
         <a className="line" href="#book">
-          Ask about your date ↗
+          {copy.inquiry} ↗
         </a>
       </div>
     </section>
   );
 }
 
+function Services({ language }: { language: Language }) {
+  const copy = translations[language].services;
+  return (
+    <section id="services" aria-labelledby="services-heading">
+      <div className="services-heading">
+        <h2 id="services-heading">
+          {copy.heading} <em>{copy.emphasis}</em>
+        </h2>
+        <a className="line" href="#book">
+          {copy.inquiry} ↗
+        </a>
+      </div>
+      <ul className="services-list">
+        {copy.items.map((service) => (
+          <li key={service.title}>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function App() {
+  const [language, setLanguage] = useState<Language>(readLanguage);
+  const copy = translations[language].navigation;
+  useEffect(() => saveLanguage(language), [language]);
   useEffect(
     () =>
-      inView(".photos, .split h2, form", (element) => {
+      inView(".photos, .split h2, #services h2, form", (element) => {
         element.classList.add("revealed");
       }),
     [],
@@ -81,30 +114,67 @@ export default function App() {
   return (
     <>
       <header className="absolute inset-x-0 top-0 z-2 justify-between">
-        <a href="#home" className="logo" aria-label="Robert DJ home">
+        <a href="#home" className="logo" aria-label={copy.home}>
           <img src={logo} alt="Robert DJ" />
         </a>
-        <nav aria-label="Main">
-          <a href="#events">Events</a>
-          <a href="#music">Music</a>
-          <a href="#gallery">Gallery</a>
+        <nav aria-label={copy.main}>
+          <a href="#events">{copy.events}</a>
+          <a href="#services">{copy.services}</a>
+          <a href="#music">{copy.music}</a>
+          <a href="#gallery">{copy.gallery}</a>
+          <a
+            className="social-link"
+            href={armadilloPage}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Armadillo Music ↗
+          </a>
         </nav>
-        <a className="call" href={phone}>
-          Call Robert ↗
-        </a>
+        <div className="header-actions">
+          <div
+            className="language-toggle"
+            role="group"
+            aria-label={copy.language}
+          >
+            <button
+              type="button"
+              lang="en"
+              aria-label="English"
+              aria-pressed={language === "en"}
+              onClick={() => setLanguage("en")}
+            >
+              <span aria-hidden="true">🇺🇸</span> EN
+            </button>
+            <button
+              type="button"
+              lang="es"
+              aria-label="Español"
+              aria-pressed={language === "es"}
+              onClick={() => setLanguage("es")}
+            >
+              <span aria-hidden="true">🇲🇽</span> ES
+            </button>
+          </div>
+          <a className="call" href={phone} aria-label={copy.call}>
+            <span className="call-label">{copy.call}</span>
+            <span className="call-short">{copy.callShort}</span> ↗
+          </a>
+        </div>
       </header>
       <main>
-        <Hero />
-        <Events />
-        <Player />
-        <Gallery />
-        <Booking />
+        <Hero language={language} />
+        <Events language={language} />
+        <Services language={language} />
+        <Player language={language} />
+        <Gallery language={language} />
+        <Booking language={language} />
       </main>
       <footer>
-        <a href="https://www.facebook.com/robert.martinez.92775838">
-          Facebook ↗
+        <a href={armadilloPage} target="_blank" rel="noopener noreferrer">
+          Armadillo Music ↗
         </a>
-        <a href="#home">Back to top ↑</a>
+        <a href="#home">{copy.backToTop} ↑</a>
       </footer>
     </>
   );

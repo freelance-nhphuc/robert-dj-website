@@ -1,6 +1,7 @@
 import { useSpotify } from "./spotify";
 import Turntable from "./Turntable";
 import { tracks } from "./tracks";
+import { translations, type Language } from "./i18n";
 
 function clock(seconds: number) {
   return (
@@ -10,7 +11,8 @@ function clock(seconds: number) {
   );
 }
 
-export default function Player() {
+export default function Player({ language }: { language: Language }) {
+  const copy = translations[language].music;
   const {
     selected,
     selectSong,
@@ -28,21 +30,21 @@ export default function Player() {
     <>
       <section id="music" className="split">
         <div>
-          <p className="tag">US Latin hits · Música mexicana</p>
+          <p className="tag">{copy.tag}</p>
           <h2>
-            On <em>deck.</em>
+            {copy.heading} <em>{copy.emphasis}</em>
           </h2>
           <div
             id="playlist"
             className={playing ? "playing" : ""}
             role="group"
-            aria-label="Choose a track"
+            aria-label={copy.chooseTrack}
           >
             {tracks.map((song, index) => (
               <button
                 key={song.id}
                 className="song"
-                aria-label={song.title + " by " + song.artist}
+                aria-label={song.title + " " + copy.by + " " + song.artist}
                 aria-pressed={selected === index}
                 onClick={() =>
                   selected === index ? toggle() : selectSong(index)
@@ -68,10 +70,10 @@ export default function Player() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open in Spotify ↗
+              {copy.openSpotify} ↗
             </a>
-            {status === "unavailable" && <span>Player unavailable</span>}
-            {status === "loading" && <span>Loading Spotify…</span>}
+            {status === "unavailable" && <span>{copy.unavailable}</span>}
+            {status === "loading" && <span>{copy.loading}</span>}
           </div>
           {duration > 0 && (
             <div className="timeline">
@@ -79,7 +81,7 @@ export default function Player() {
               <input
                 id="position"
                 type="range"
-                aria-label="Seek through track"
+                aria-label={copy.seek}
                 min="0"
                 max={duration}
                 step="0.01"
@@ -93,28 +95,28 @@ export default function Player() {
           <div className="transport">
             <button
               id="previous"
-              aria-label="Previous track"
+              aria-label={copy.previous}
               onClick={() => selectSong(selected - 1)}
             >
               ◀◀
             </button>
             <button className="cta" id="play" onClick={toggle}>
-              {playing ? "Pause track" : "Play track"}
+              {playing ? copy.pause : copy.play}
             </button>
             <button
               id="next"
-              aria-label="Next track"
+              aria-label={copy.next}
               onClick={() => selectSong(selected + 1)}
             >
               ▶▶
             </button>
           </div>
         </div>
-        <Turntable playing={playing} elapsed={elapsed} />
+        <Turntable playing={playing} elapsed={elapsed} language={language} />
       </section>
       <button
         id="sound"
-        aria-label="Background music"
+        aria-label={copy.background}
         aria-pressed={playing}
         onClick={toggle}
       >
@@ -125,7 +127,7 @@ export default function Player() {
           <i />
           <i />
         </span>
-        <b>{playing ? "Sound on" : "Play music"}</b>
+        <b>{playing ? copy.soundOn : copy.playMusic}</b>
       </button>
     </>
   );

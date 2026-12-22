@@ -52,6 +52,7 @@ export function useSpotify() {
   const controller = useRef<Controller | null>(null);
   const index = useRef(0);
   const nearEnd = useRef(false);
+  const autoplayPending = useRef(true);
   const [selected, setSelected] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">(
     "loading",
@@ -71,6 +72,18 @@ export function useSpotify() {
   useEffect(() => {
     const host = container.current!;
     let disposed = false;
+    function retryAutoplay(event: Event) {
+      if (!autoplayPending.current || !controller.current) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest("#sound, #playlist, .transport, #position")
+      )
+        return;
+      controller.current.play();
+    }
+    // A browser may block audible playback until the visitor interacts.
+    document.addEventListener("click", retryAutoplay, true);
+    document.addEventListener("keydown", retryAutoplay, true);
     const fail = () => {
       if (!disposed) setStatus("unavailable");
     };
@@ -89,6 +102,19 @@ export function useSpotify() {
               embed.destroy();
               return;
             }
+            const iframe = host.querySelector("iframe");
+            if (iframe) {
+              const permissions = iframe.getAttribute("allow") ?? "";
+              const allowsAutoplay = permissions
+                .split(";")
+                .some((entry) => /^autoplay(?:\s|$)/.test(entry.trim()));
+              if (!allowsAutoplay) {
+                iframe.setAttribute(
+                  "allow",
+                  permissions ? permissions + "; autoplay" : "autoplay",
+                );
+              }
+            }
             embed.addListener("ready", () => {
               if (disposed || controller.current) return;
               window.clearTimeout(timeout);
@@ -100,6 +126,8 @@ export function useSpotify() {
             });
             embed.addListener("playback_update", ({ data }) => {
               if (disposed || data.playingURI !== uri(index.current)) return;
+              if (!data.isPaused && !data.isBuffering)
+                autoplayPending.current = false;
               // The last playing sample can be followed by a paused reset to zero.
               const resetAtEnd =
                 nearEnd.current && data.isPaused && data.position === 0;
@@ -127,6 +155,8 @@ export function useSpotify() {
       .catch(fail);
     return () => {
       disposed = true;
+      document.removeEventListener("click", retryAutoplay, true);
+      document.removeEventListener("keydown", retryAutoplay, true);
       window.clearTimeout(timeout);
       controller.current?.destroy();
       controller.current = null;
@@ -136,8 +166,16 @@ export function useSpotify() {
 
   function toggle() {
     nearEnd.current = false;
-    if (controller.current) controller.current.togglePlay();
-    else container.current?.scrollIntoView({ block: "center" });
+    if (!controller.current) {
+      container.current?.scrollIntoView({ block: "center" });
+      return;
+    }
+    if (autoplayPending.current) {
+      autoplayPending.current = false;
+      controller.current.play();
+    } else {
+      controller.current.togglePlay();
+    }
   }
   function seek(elapsed: number) {
     nearEnd.current = false;

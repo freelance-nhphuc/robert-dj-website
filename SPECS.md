@@ -9,11 +9,12 @@ Acquire new customers for DJ Robert Martinez through a responsive public React p
 - Build with React, Vite, and Tailwind CSS.
 - Run entirely as a frontend with static content and client-side interactions.
 - Use the confirmed professional name DJ Robert Martinez.
+- Support English and Mexican Spanish with a flag and language-code toggle beside the Call Robert action.
 - Prioritize customer acquisition with an immersive hero and a centered Book Now button leading to a booking inquiry form.
 - Organize the remaining portfolio into modular sections for browsing his services, gallery, and background.
 - Establish a professional DJ identity and logo inspired by a cool Mexican-American aesthetic for a client in his 40s or 50s.
 - Use relevant, approved imagery from Robert's profile where available.
-- Public profile supplied by the user: [Robert Martinez on Facebook](https://www.facebook.com/robert.martinez.92775838).
+- Public Facebook page supplied by the user is [Armadillo Music](https://www.facebook.com/ArmadilloMusicS.ATx).
 
 ## Scope
 
@@ -25,7 +26,7 @@ The proposed MVP is a single-page portfolio.
 | F-02 | Portfolio and photo gallery | Visitors can browse approved promotional and performance images. |
 | F-03 | About and DJ services | Visitors can learn about Robert and his confirmed services or musical specialties. |
 | F-04 | Contact and booking | Visitors can complete an accessible booking inquiry form with client-side validation and transfer their details through an approved contact channel once configured. |
-| F-05 | Responsive navigation | Visitors can access each section on desktop and mobile using keyboard-accessible navigation. |
+| F-05 | Responsive navigation | Visitors can access each section on desktop and mobile using keyboard-accessible navigation and switch between English and Spanish. |
 | F-06 | Interactive record | Drag or use arrow keys to scratch over the playing track. Only the timeline changes playback position. |
 | F-07 | Background soundtrack | Attempt autoplay, offer a fixed play and pause button, and cycle through selected US Latin hits with a playback-timed visualizer. |
 
@@ -82,7 +83,6 @@ Unavailable publication content is omitted or represented by clearly labeled pro
 - Which photographs from his profile may be published on the website?
 - What DJ services, musical genres, and locations does he cover?
 - Which form fields are mandatory?
-- Is the site English, Spanish, or bilingual?
 
 The single-page scope and form fields are proposed pending review.
 The primary customer acquisition goal and booking-focused hero are confirmed.
