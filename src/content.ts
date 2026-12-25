@@ -1,3 +1,12 @@
+import texasChrome from "../references/texas-chrome.webp";
+import goldDecks from "../references/gold-decks.webp";
+import garden from "../references/garden.webp";
+import neon from "../references/neon.webp";
+import hoodie from "../references/hoodie.webp";
+import spotlights from "../references/spotlights.webp";
+import orange from "../references/orange.webp";
+import mixer from "../references/mixer.webp";
+import rig from "../references/rig.webp";
 import booth from "../references/869664479_3754458008041235_8885239291897609534_n.jpg";
 import stage from "../references/808398191_3696239160529787_2151877602671773454_n.jpg";
 import lights from "../references/900102712_3773407156146320_3916397906718879265_n.jpg";
@@ -11,7 +20,93 @@ const number = "12106217580";
 export const phone = "tel:+" + number;
 export const whatsapp = "https://wa.me/" + number;
 export const armadilloPage = "https://www.facebook.com/ArmadilloMusicS.ATx";
+const additions = [
+  {
+    src: texasChrome,
+    width: 1600,
+    height: 901,
+    alt: {
+      en: "Silver Armadillo Music logo with a Texas flag ribbon",
+      es: "Logotipo plateado de Armadillo Music con una cinta de la bandera de Texas",
+    },
+  },
+  {
+    src: goldDecks,
+    width: 1254,
+    height: 1254,
+    alt: {
+      en: "Gold Armadillo Music emblem with headphones and turntables",
+      es: "Emblema dorado de Armadillo Music con audífonos y tornamesas",
+    },
+  },
+  {
+    src: garden,
+    width: 720,
+    height: 480,
+    alt: {
+      en: "Robert beside his DJ booth at an outdoor reception",
+      es: "Robert junto a su cabina de DJ en una recepción al aire libre",
+    },
+  },
+  {
+    src: neon,
+    width: 720,
+    height: 720,
+    alt: {
+      en: "Armadillo DJ surrounded by neon musical notes",
+      es: "Armadillo DJ rodeado de notas musicales de neón",
+    },
+  },
+  {
+    src: hoodie,
+    width: 1067,
+    height: 1600,
+    alt: {
+      en: "Robert in an Armadillo Music hoodie under purple lights",
+      es: "Robert con sudadera de Armadillo Music bajo luces moradas",
+    },
+  },
+  {
+    src: spotlights,
+    width: 965,
+    height: 1448,
+    alt: {
+      en: "Robert at the booth beneath the illuminated armadillo",
+      es: "Robert en la cabina bajo el armadillo iluminado",
+    },
+  },
+  {
+    src: orange,
+    width: 1448,
+    height: 965,
+    alt: {
+      en: "Robert between blue and orange stage lights",
+      es: "Robert entre luces azules y naranjas",
+    },
+  },
+  {
+    src: mixer,
+    width: 1448,
+    height: 965,
+    alt: {
+      en: "Robert pointing toward the camera behind the mixer",
+      es: "Robert señala a la cámara detrás de la mezcladora",
+    },
+  },
+  {
+    src: rig,
+    width: 1448,
+    height: 965,
+    alt: {
+      en: "Armadillo Music equipment and purple lighting at an event venue",
+      es: "Equipo de Armadillo Music e iluminación morada en un salón de eventos",
+    },
+  },
+];
+
 export const photos = [
+  ...additions,
+  additions[4],
   {
     src: booth,
     width: 1024,

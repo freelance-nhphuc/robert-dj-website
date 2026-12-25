@@ -65,7 +65,7 @@ const en = {
     inquiry: "Book your event",
   },
   music: {
-    tag: "US Latin hits · Música mexicana",
+    tag: "Latin hits · Country & pop",
     heading: "On",
     emphasis: "deck.",
     chooseTrack: "Choose a track",
@@ -184,7 +184,7 @@ const es: typeof en = {
     inquiry: "Reserva tu evento",
   },
   music: {
-    tag: "Éxitos latinos en EE. UU. · Música mexicana",
+    tag: "Éxitos latinos · Country y pop",
     heading: "En",
     emphasis: "cabina.",
     chooseTrack: "Elige una canción",

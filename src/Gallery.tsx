@@ -2,7 +2,11 @@ import { useRef, useState } from "react";
 import { photos } from "./content";
 import { translations, type Language } from "./i18n";
 
-const rows = [photos.slice(0, 2), photos.slice(2, 5), photos.slice(5)];
+// Group landscape and portrait images so each row keeps its natural proportions.
+const rows = [0, 3, 6, 8, 10, 12, 15].map((start, index, starts) => ({
+  start,
+  images: photos.slice(start, starts[index + 1]),
+}));
 
 export default function Gallery({ language }: { language: Language }) {
   const copy = translations[language].gallery;
@@ -49,9 +53,9 @@ export default function Gallery({ language }: { language: Language }) {
       <h2>
         {copy.heading} <em>{copy.emphasis}</em>
       </h2>
-      {rows.map((row) => (
-        <div key={row[0].src} className="photos">
-          {row.map((photo) => (
+      {rows.map(({ start, images }) => (
+        <div key={start} className="photos">
+          {images.map((photo, index) => (
             <a
               key={photo.src}
               href={photo.src}
@@ -65,7 +69,7 @@ export default function Gallery({ language }: { language: Language }) {
                 )
                   return;
                 event.preventDefault();
-                setCurrent(photos.indexOf(photo));
+                setCurrent(start + index);
                 viewer.current?.showModal();
               }}
             >
