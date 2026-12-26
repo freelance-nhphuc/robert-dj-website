@@ -53,6 +53,7 @@ export function useSpotify() {
   const index = useRef(0);
   const nearEnd = useRef(false);
   const autoplayPending = useRef(true);
+  const retryOnPaused = useRef(true);
   const [selected, setSelected] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">(
     "loading",
@@ -63,6 +64,8 @@ export function useSpotify() {
     const next = (request + tracks.length) % tracks.length;
     index.current = next;
     nearEnd.current = false;
+    autoplayPending.current = true;
+    retryOnPaused.current = true;
     setSelected(next);
     setPlayback(idle);
     controller.current?.loadUri(uri(next));
@@ -116,7 +119,12 @@ export function useSpotify() {
               }
             }
             embed.addListener("ready", () => {
-              if (disposed || controller.current) return;
+              if (disposed) return;
+              if (controller.current) {
+                // Loading another URI can reinitialize the iframe.
+                if (autoplayPending.current) embed.play();
+                return;
+              }
               window.clearTimeout(timeout);
               controller.current = embed;
               setStatus("ready");
@@ -136,6 +144,17 @@ export function useSpotify() {
               if (!data.isBuffering && (reachedEnd || resetAtEnd)) {
                 selectSong(index.current + 1);
                 return;
+              }
+              // The click-time play request can arrive before Spotify
+              // switches tracks. Retry once on a settled, paused sample.
+              if (
+                autoplayPending.current &&
+                retryOnPaused.current &&
+                data.isPaused &&
+                !data.isBuffering
+              ) {
+                retryOnPaused.current = false;
+                embed.play();
               }
               nearEnd.current =
                 !data.isPaused &&
@@ -171,7 +190,6 @@ export function useSpotify() {
       return;
     }
     if (autoplayPending.current) {
-      autoplayPending.current = false;
       controller.current.play();
     } else {
       controller.current.togglePlay();
